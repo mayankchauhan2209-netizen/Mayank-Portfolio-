@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayank Chauhan — Video Editor Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #EDE8DF;
+    --red: #B01C1C;
+    --red-dark: #8C1515;
+    --black: #111010;
+    --white: #F5F1EB;
+    --gray: #9A9590;
+    --border: rgba(0,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(237,232,223,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-logo em { color: var(--red); font-style: normal; }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #666;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+
+  .nav-cta {
+    background: var(--red);
+    color: #fff !important;
+    padding: 9px 22px;
+    font-size: 11px !important;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--red-dark) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+  }
+
+  .hero-left {
+    background: var(--cream);
+    padding: 80px 48px 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--border);
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .hero-tag {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .hero-num {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(72px, 9vw, 130px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: var(--red);
+    margin: 32px 0;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--black);
+    font-size: 0.55em;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-thumb {
+    width: 100%;
+    aspect-ratio: 16/7;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-byline {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 32px;
+  }
+
+  .hero-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #666;
+    max-width: 280px;
+  }
+
+  .hero-name-badge {
+    background: var(--black);
+    color: var(--white);
+    padding: 14px 20px;
+    text-align: center;
+  }
+
+  .hero-name-badge strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-name-badge small {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* Hero right — collage */
+  .hero-right {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    background: var(--black);
+  }
+
+  .hero-collage-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-collage-top img, .hero-right-bottom img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+  }
+  .hero-collage-top img:hover, .hero-right-bottom img:hover { opacity: 1; }
+
+  .hero-right-bottom {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right-bottom img { height: 100%; }
+
+  .hero-right-label {
+    position: absolute;
+    bottom: 24px; left: 24px;
+    background: var(--red);
+    color: #fff;
+    padding: 6px 14px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── SECTION SHARED ── */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 64px 64px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 12px;
+  }
+
+  .section-big-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 6vw, 90px);
+    line-height: 0.88;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  .section-big-title.red { color: var(--red); }
+
+  .section-side-text {
+    max-width: 260px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #666;
+    padding-top: 8px;
+  }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-cell {
+    padding: 40px 48px;
+    border-right: 1px solid var(--border);
+  }
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 60px;
+    line-height: 1;
+    color: var(--red);
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 6px;
+  }
+
+  /* ── WORK SECTION ── */
+  .work-section { background: var(--cream); }
+
+  .filter-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 0 64px;
+  }
+
+  .filter-btn {
+    padding: 14px 24px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray);
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  .filter-btn:hover { color: var(--black); }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+  }
+
+  .video-card {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #ddd;
+    cursor: pointer;
+  }
+
+  .video-thumb {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease, filter 0.3s;
+    filter: grayscale(20%);
+  }
+
+  .video-card:hover .video-thumb {
+    transform: scale(1.06);
+    filter: grayscale(0%);
+  }
+
+  .video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(176,28,28,0.88) 0%, rgba(0,0,0,0.1) 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+  }
+
+  .video-card:hover .video-overlay { opacity: 1; }
+
+  .video-play {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+  }
+
+  .play-circle {
+    width: 40px; height: 40px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .play-circle svg { fill: #fff; width: 14px; height: 14px; margin-left: 2px; }
+
+  .video-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .video-num {
+    position: absolute;
+    top: 12px; right: 14px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.5);
+    background: rgba(0,0,0,0.3);
+    padding: 3px 8px;
+  }
+
+  .video-link {
+    position: absolute;
+    inset: 0;
+    text-decoration: none;
+  }
+
+  /* ── RED CALLOUT ── */
+  .callout-red {
+    background: var(--red);
+    padding: 80px 64px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .callout-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 6vw, 100px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .callout-title .arrow {
+    display: inline-block;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.6em;
+    vertical-align: top;
+    margin-left: 12px;
+  }
+
+  .callout-right {
+    text-align: right;
+  }
+
+  .callout-sub {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 24px;
+  }
+
+  .callout-link {
+    display: inline-block;
+    background: #fff;
+    color: var(--red);
+    padding: 14px 32px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .callout-link:hover { background: var(--cream); }
+
+  /* ── ASSETS ── */
+  .assets-section { background: var(--cream); }
+
+  .assets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+  }
+
+  .asset-card {
+    background: var(--cream);
+    padding: 56px 48px;
+    text-decoration: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+  }
+
+  .asset-card:hover { background: var(--white); }
+
+  .asset-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 80px;
+    line-height: 1;
+    color: rgba(176,28,28,0.1);
+    margin-bottom: 24px;
+  }
+
+  .asset-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .asset-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--black);
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .asset-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--gray);
+  }
+
+  .asset-arrow {
+    position: absolute;
+    bottom: 48px; right: 48px;
+    width: 36px; height: 36px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translate(6px, 6px);
+    transition: all 0.25s;
+  }
+
+  .asset-arrow svg { fill: #fff; width: 16px; height: 16px; }
+  .asset-card:hover .asset-arrow { opacity: 1; transform: translate(0,0); }
+
+  /* ── ABOUT ── */
+  .about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--border);
+  }
+
+  .about-left {
+    background: var(--black);
+    padding: 80px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-left-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 32px;
+  }
+
+  .about-big {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(60px, 7vw, 110px);
+    line-height: 0.88;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 48px;
+  }
+
+  .about-big em {
+    color: var(--red);
+    font-style: normal;
+    display: block;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .about-stat {
+    background: #1a1a1a;
+    padding: 24px 28px;
+  }
+
+  .about-stat .num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .about-stat .lbl {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #555;
+    margin-top: 4px;
+  }
+
+  .about-right {
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 1px solid var(--border);
+  }
+
+  .about-arrow-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .red-arrow {
+    width: 28px; height: 28px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .red-arrow svg { fill: #fff; width: 14px; height: 14px; }
+
+  .about-item-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .about-item-sub {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  .about-item-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #555;
+    margin-top: 6px;
+  }
+
+  .about-body-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 40px;
+  }
+
+  .about-cta {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    padding: 16px 36px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .about-cta:hover { background: var(--red-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 56px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 48px;
+    border-top: 2px solid var(--red);
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .footer-logo em { color: var(--red); font-style: normal; }
+
+  .footer-tagline {
+    font-size: 12px;
+    color: #555;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+  }
+
+  .footer-section-title {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .footer-links a:hover { color: var(--red); }
+
+  .footer-bottom {
+    background: #0a0a0a;
+    padding: 20px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: #333;
+    letter-spacing: 0.1em;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    nav { padding: 16px 24px; }
+    .hero-left { padding: 56px 24px 48px; }
+    .section-header { padding: 48px 24px 32px; flex-direction: column; gap: 20px; }
+    .filter-bar { padding: 0 24px; }
+    .video-grid { grid-template-columns: repeat(2, 1fr); }
+    .assets-grid { grid-template-columns: 1fr; }
+    .about-section { grid-template-columns: 1fr; }
+    .about-right { border-left: none; border-top: 1px solid #222; }
+    .callout-red { grid-template-columns: 1fr; }
+    .callout-right { text-align: left; }
+    footer { grid-template-columns: 1fr; padding: 40px 24px; }
+    .footer-bottom { padding: 16px 24px; flex-direction: column; gap: 8px; }
+    .stats-band { grid-template-columns: 1fr 1fr; }
+    .stat-cell { border-bottom: 1px solid var(--border); }
+  }
+
+  @media (max-width: 560px) {
+    .video-grid { grid-template-columns: 1fr; }
+    .about-left { padding: 56px 24px; }
+    .about-right { padding: 48px 24px; }
+    .callout-red { padding: 56px 24px; }
+    .asset-card { padding: 40px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MAYANK <em>CHAUHAN</em></a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#assets">Assets</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://linktr.ee/mayank220" target="_blank" class="nav-cta">Connect</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-meta">
+      <span class="hero-tag">Creative Portfolio</span>
+      <span class="hero-num">2024–2026</span>
+    </div>
+
+    <div>
+      <h1 class="hero-title">
+        Portfolio
+        <span>Video Editor & Creative</span>
+      </h1>
+      <img
+        src="https://img.youtube.com/vi/kqaM5ngcGY8/sddefault.jpg"
+        class="hero-thumb"
+        alt="Featured Work"
+        onerror="this.onerror=null;this.src='https://img.youtube.com/vi/kqaM5ngcGY8/hqdefault.jpg'"
+      >
+    </div>
+
+    <div class="hero-byline">
+      <p class="hero-desc">
+        Crafting cinematic edits, short-form reels & branded content that stop the scroll — from raw footage to polished stories.
+      </p>
+      <div class="hero-name-badge">
+        <strong>MAYANK CHAUHAN</strong>
+        <small>@mayank220</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-collage-top">
+      <img src="https://img.youtube.com/vi/CD6KRcLBo_E/sddefault.jpg" alt="" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/CD6KRcLBo_E/hqdefault.jpg'">
+      <img src="https://img.youtube.com/vi/vpYo_XDjUQQ/sddefault.jpg" alt="" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/vpYo_XDjUQQ/hqdefault.jpg'">
+    </div>
+    <div class="hero-right-bottom">
+      <img src="https://img.youtube.com/vi/eBpgOXMXakQ/sddefault.jpg" alt="" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/eBpgOXMXakQ/hqdefault.jpg'">
+      <div class="hero-right-label">▶ Latest Reel</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stat-cell reveal">
+    <div class="stat-num">53+</div>
+    <div class="stat-label">Videos Edited</div>
+  </div>
+  <div class="stat-cell reveal">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Services</div>
+  </div>
+  <div class="stat-cell reveal">
+    <div class="stat-num">3+</div>
+    <div class="stat-label">Years Active</div>
+  </div>
+  <div class="stat-cell reveal">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Creative Drive</div>
+  </div>
+</div>
+
+<!-- ── SELECTED WORK ── -->
+<section class="work-section" id="work">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-eyebrow">Selected Work</div>
+      <h2 class="section-big-title">SELECTED<br>WORK</h2>
+    </div>
+    <p class="section-side-text">
+      A curated collection of video edits spanning cinematic storytelling, short-form reels, and branded content. Click any to watch on YouTube.
+    </p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterVideos('all',this)">All</button>
+    <button class="filter-btn" onclick="filterVideos('reel',this)">Reels</button>
+    <button class="filter-btn" onclick="filterVideos('cinematic',this)">Cinematic</button>
+    <button class="filter-btn" onclick="filterVideos('edit',this)">Edits</button>
+  </div>
+
+  <div class="video-grid" id="videoGrid"></div>
+</section>
+
+<!-- RED CTA BAND -->
+<div class="callout-red">
+  <div>
+    <h2 class="callout-title">LET'S WORK<br>TOGETHER <span class="arrow">↗</span></h2>
+  </div>
+  <div class="callout-right">
+    <div class="callout-sub">Available for projects</div>
+    <a href="https://linktr.ee/mayank220" target="_blank" class="callout-link">Get In Touch</a>
+  </div>
+</div>
+
+<!-- ── ASSETS ── -->
+<section class="assets-section" id="assets">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-eyebrow">Browse Files</div>
+      <h2 class="section-big-title red">CREATIVE<br>ASSETS</h2>
+    </div>
+    <p class="section-side-text">
+      Access full edited files, raw footage, retouched photos, and graphic design work via Google Drive.
+    </p>
+  </div>
+
+  <div class="assets-grid reveal">
+    <a href="https://drive.google.com/drive/folders/1cyHuAoq7TkGPrqpuuLDRMtx9QepXjAWd" target="_blank" class="asset-card">
+      <div class="asset-number">01</div>
+      <span class="asset-icon">🎬</span>
+      <div class="asset-title">Edited Videos<br>+ Raw Footage</div>
+      <div class="asset-desc">Full edited videos alongside original raw footage — see the complete transformation from shoot to screen.</div>
+      <div class="asset-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1cbswrc9EQrgTWTzqf8pQu3ODb4xbA4SB" target="_blank" class="asset-card">
+      <div class="asset-number">02</div>
+      <span class="asset-icon">🖼️</span>
+      <div class="asset-title">Edited<br>Photos</div>
+      <div class="asset-desc">Color-graded and retouched photography. Ready-to-publish visuals crafted for impact across all platforms.</div>
+      <div class="asset-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+    <a href="https://drive.google.com/drive/folders/1Gv7hKGjKvD82z7CX4ySITzmD2e20an36" target="_blank" class="asset-card">
+      <div class="asset-number">03</div>
+      <span class="asset-icon">🎨</span>
+      <div class="asset-title">Creative<br>Design</div>
+      <div class="asset-desc">Thumbnails, brand assets, graphic design and visual content. Built to stop the scroll and drive engagement.</div>
+      <div class="asset-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </a>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about-section" id="about">
+  <div class="about-left">
+    <div class="about-left-label">About Me</div>
+    <h2 class="about-big">ABOUT<br><em>ME</em></h2>
+    <p style="color:#888; font-size:14px; line-height:1.8; max-width:340px;">
+      I'm Mayank — a video editor and creative obsessed with the craft of visual storytelling. From cinematic travel edits to punchy social reels, I cut content that commands attention.
+    </p>
+    <div class="about-stats">
+      <div class="about-stat">
+        <div class="num">10K+</div>
+        <div class="lbl">Projects Done</div>
+      </div>
+      <div class="about-stat">
+        <div class="num">250+</div>
+        <div class="lbl">Clients Served</div>
+      </div>
+      <div class="about-stat">
+        <div class="num">10+</div>
+        <div class="lbl">Years Creative</div>
+      </div>
+      <div class="about-stat">
+        <div class="num">150+</div>
+        <div class="lbl">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <div class="about-body-text">
+      My work spans raw footage transformation, color grading, motion design, and brand-driven creative — all built to resonate with modern audiences and perform on every platform.
+    </div>
+
+    <div>
+      <div class="about-arrow-label">
+        <div class="red-arrow">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2" fill="none"/></svg>
+        </div>
+        <div>
+          <div class="about-item-title">Video Editing</div>
+          <div class="about-item-sub">Premiere Pro · DaVinci Resolve · After Effects</div>
+          <div class="about-item-desc">Cinematic cuts, reels, brand videos and more — from raw to rendered.</div>
+        </div>
+      </div>
+
+      <div class="about-arrow-label">
+        <div class="red-arrow">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2" fill="none"/></svg>
+        </div>
+        <div>
+          <div class="about-item-title">Photo Editing</div>
+          <div class="about-item-sub">Lightroom · Photoshop</div>
+          <div class="about-item-desc">Color grading, retouching, and visual storytelling through still imagery.</div>
+        </div>
+      </div>
+
+      <div class="about-arrow-label">
+        <div class="red-arrow">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2" fill="none"/></svg>
+        </div>
+        <div>
+          <div class="about-item-title">Creative Design</div>
+          <div class="about-item-sub">Canva · Illustrator · Brand Assets</div>
+          <div class="about-item-desc">Thumbnails, brand kits, and visual content that amplify your identity.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:28px;">
+      <a href="tel:+919205820806" style="display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--black); font-size:14px; padding:14px 18px; border:1px solid var(--border); transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'">
+        <span style="background:var(--red);color:#fff;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">📞</span>
+        <div>
+          <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-bottom:2px;">Phone / WhatsApp</div>
+          <div style="font-weight:500;letter-spacing:0.04em;">+91 9205820806</div>
+        </div>
+      </a>
+      <a href="mailto:mayankchauhan2209@gmail.com" style="display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--black); font-size:14px; padding:14px 18px; border:1px solid var(--border); transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'">
+        <span style="background:var(--red);color:#fff;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">✉️</span>
+        <div>
+          <div style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-bottom:2px;">Email</div>
+          <div style="font-weight:500;letter-spacing:0.02em;">mayankchauhan2209@gmail.com</div>
+        </div>
+      </a>
+    </div>
+    <a href="https://linktr.ee/mayank220" target="_blank" class="about-cta">Connect via Linktree ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">MAYANK<em>.</em><br>CHAUHAN</div>
+    <div class="footer-tagline">Video Editor & Creative<br>Available Worldwide</div>
+  </div>
+  <div>
+    <div class="footer-section-title">Navigate</div>
+    <ul class="footer-links">
+      <li><a href="#work">Selected Work</a></li>
+      <li><a href="#assets">Creative Assets</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="https://linktr.ee/mayank220" target="_blank">Linktree</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-section-title">Drive Folders</div>
+    <ul class="footer-links">
+      <li><a href="https://drive.google.com/drive/folders/1cyHuAoq7TkGPrqpuuLDRMtx9QepXjAWd" target="_blank">Videos + Raw</a></li>
+      <li><a href="https://drive.google.com/drive/folders/1cbswrc9EQrgTWTzqf8pQu3ODb4xbA4SB" target="_blank">Edited Photos</a></li>
+      <li><a href="https://drive.google.com/drive/folders/1Gv7hKGjKvD82z7CX4ySITzmD2e20an36" target="_blank">Creative Design</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2026 Mayank Chauhan. All rights reserved.</span>
+  <span class="footer-copy">@mayank220</span>
+</div>
+
+<script>
+const videos = [
+  { id: 'kqaM5ngcGY8', tag: 'reel' },
+  { id: 'CD6KRcLBo_E', tag: 'cinematic' },
+  { id: 'vpYo_XDjUQQ', tag: 'edit' },
+  { id: 'eBpgOXMXakQ', tag: 'reel' },
+  { id: 'trDPPXpSuyE', tag: 'cinematic' },
+  { id: '-EPIOZPWgHs', tag: 'edit' },
+  { id: '7ops5nzIw_8', tag: 'reel' },
+  { id: '01XCwx9CpCo', tag: 'cinematic' },
+  { id: '5R7yItaLQRs', tag: 'edit' },
+  { id: 'Y5jxYu7_alg', tag: 'reel' },
+  { id: 'A0qUlE2rV_c', tag: 'cinematic' },
+  { id: 'MUHWZ1jDfAo', tag: 'edit' },
+  { id: 'KnMF9QgQQiQ', tag: 'reel' },
+  { id: 'Mdqo6gbhe2E', tag: 'cinematic' },
+  { id: 'sF8rILFcjdw', tag: 'edit' },
+  { id: 'W3Mmm6LadHg', tag: 'reel' },
+  { id: 'gpM2z07ig_Y', tag: 'cinematic' },
+  { id: '0bM3q3-WFFY', tag: 'edit' },
+  { id: 'rLE4BUsQ6TM', tag: 'reel' },
+  { id: 'zCroXeUdQZE', tag: 'cinematic' },
+  { id: 'I8wYaJzjZq4', tag: 'edit' },
+  { id: 'q0fF8iEH3zI', tag: 'reel' },
+  { id: '0ylNxg73UVE', tag: 'cinematic' },
+  { id: 'Kaww5lghgTQ', tag: 'edit' },
+  { id: 'XnbMJ1sGIrE', tag: 'reel' },
+  { id: 'M_xOWqptdcI', tag: 'cinematic' },
+  { id: 'Oq3MLna1HzA', tag: 'edit' },
+  { id: 'w2YxRSXxPv0', tag: 'reel' },
+  { id: 'GaM-_DWKLf0', tag: 'cinematic' },
+  { id: 'UU_ItsSH4R4', tag: 'edit' },
+  { id: 'T4-Rp3yr6bI', tag: 'reel' },
+  { id: 'VJNJur1-PwI', tag: 'cinematic' },
+  { id: 'eAMJaxYn5Co', tag: 'edit' },
+  { id: 'sAlFe7Hc9iQ', tag: 'reel' },
+  { id: 'Wpel-kLk7nE', tag: 'cinematic' },
+  { id: '8k_9Va6lgxg', tag: 'edit' },
+  { id: 'aj9JtcDttbg', tag: 'reel' },
+  { id: 'BC8hBWWLpzA', tag: 'cinematic' },
+  { id: '_Q8zviaO5Dc', tag: 'edit' },
+  { id: 'NJPGjzNxHAE', tag: 'reel' },
+  { id: 'GxC2BONmmkU', tag: 'cinematic' },
+  { id: 'LIfeF7_CxfU', tag: 'edit' },
+  { id: 'XXF3_VUHNL8', tag: 'reel' },
+  { id: 'chgXcewraZY', tag: 'cinematic' },
+  { id: 'w0sUQj2mpqw', tag: 'edit' },
+  { id: 'ji6jtdQYc3s', tag: 'reel' },
+  { id: 'Y0HJ0NjWT_s', tag: 'cinematic' },
+  { id: 'ZMnpzEqDTZ4', tag: 'edit' },
+  { id: 'ESpmBhQ1_f0', tag: 'reel' },
+  { id: 'xsaCqF524II', tag: 'cinematic' },
+  { id: 'w1j2lNMkamc', tag: 'edit' },
+  { id: '0l3YI82je70', tag: 'reel' },
+  { id: 'HyIYpfrhdAM', tag: 'cinematic' },
+];
+
+function buildGrid(tag) {
+  const grid = document.getElementById('videoGrid');
+  grid.innerHTML = '';
+  const list = tag === 'all' ? videos : videos.filter(v => v.tag === tag);
+  list.forEach((v, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    card.innerHTML = `
+      <img class="video-thumb" src="https://img.youtube.com/vi/${v.id}/sddefault.jpg" alt="Video ${n}" loading="lazy" onerror="if(this.dataset.fb==='1'){this.onerror=null;this.src='https://img.youtube.com/vi/${v.id}/default.jpg';}else{this.dataset.fb='1';this.src='https://img.youtube.com/vi/${v.id}/hqdefault.jpg';}"  >
+      <div class="video-overlay">
+        <div class="video-play">
+          <div class="play-circle">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <span class="video-label">Watch on YouTube</span>
+        </div>
+      </div>
+      <div class="video-num">${n}</div>
+      <a href="https://www.youtube.com/watch?v=${v.id}" class="video-link" target="_blank" rel="noopener"></a>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function filterVideos(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildGrid(tag);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+buildGrid('all');
+</script>
+</body>
+</html>
